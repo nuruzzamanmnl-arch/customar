@@ -1,0 +1,43 @@
+enum UserRole {
+  ADMIN
+  CUSTOMER
+}
+
+enum UserStatus {
+  ACTIVE
+  BLOCKED
+}
+
+model User {
+  id       String @id @default(uuid())
+  name     String
+  email    String @unique
+  password String
+
+  role   UserRole   @default(CUSTOMER)
+  status UserStatus @default(ACTIVE)
+
+  fullName String?
+
+  country     String?
+  city        String?
+  area        String?
+  addressLine String?
+
+  profileImage String?
+  phone        String? @unique
+
+
+
+  reviews Review[]
+  orders  Order[]
+  manualPaymentsVerified ManualPaymentSubmission[] @relation("ManualPaymentVerifiedBy")
+
+  updatedOrderStatusHistories OrderStatusHistory[] @relation("OrderStatusUpdatedBy")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+  @@map("users")
+}
